@@ -12,6 +12,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY spotline ./spotline
+COPY tools ./tools
 COPY data ./data
 
 RUN mkdir -p /data && useradd -m -u 10001 spotline && chown -R spotline /data /app
