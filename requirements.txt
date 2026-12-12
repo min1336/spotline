@@ -1,0 +1,4 @@
+fastapi==0.128.8
+uvicorn[standard]==0.56.0
+httpx==0.29.0
+websockets==17.4

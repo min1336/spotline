@@ -1,0 +1,5 @@
+# The space is held and the barrier will not lift. The agent hands off.
+near Paldalmun for one hour
+yes
+the barrier won't open
+yes

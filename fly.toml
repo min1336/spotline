@@ -1,0 +1,44 @@
+# Fly.io configuration for a number a judge can dial at 3 a.m. their time.
+#
+# The two settings that matter for a hackathon demo are here and they are not
+# defaults: auto_stop_machines stays off and min_machines_running stays at 1.
+# A free-tier web service that sleeps is a phone number that rings into silence,
+# which is how voice entries score zero.
+app = "spotline"
+primary_region = "nrt"          # Tokyo: ~40 ms from Seoul, ~120 ms from the US west coast
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8000"
+  DB_PATH = "/data/spotline.db"
+  DEMO_MODE = "0"
+  SIGNATURE_MODE = "warn"        # set to "enforce" once PUBLIC_BASE_URL is right
+
+[[mounts]]
+  source = "spotline_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[checks.health]
+  type = "http"
+  port = 8000
+  path = "/healthz"
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "10s"
+
+[deploy]
+  strategy = "rolling"
