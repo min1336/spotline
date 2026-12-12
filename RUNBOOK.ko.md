@@ -43,26 +43,25 @@ Twilio Voice AI 해커톤 · Track 1 · 마감 **2027-01-25 17:00 PST = 1/26(화
 
 | 필드 | 넣을 값 | 비고 |
 |---|---|---|
-| First Name | Devpost 프로필과 동일하게 (현재 `김민혁`) | Devpost 설정 화면 값 그대로 |
-| Last Name | `Kim` | 위와 동일 |
-| Date of Birth | `2000-06-16` | **신분증과 같아야 함** |
-| Devpost Email | `kidale123@naver.com` | 이 메일로 해커톤에 등록돼 있어야 함 |
-| Devpost Profile URL | `devpost.com/min1336` | |
+| First Name / Last Name | Devpost 설정 화면과 동일하게 | 신분증과 같은 표기 |
+| Date of Birth | 신분증과 동일 | 연도는 "2026/2027"이 아니라 태어난 해 |
+| Devpost Email | 이 해커톤에 등록한 메일 | 등록 여부 먼저 확인 |
+| Devpost Profile URL | `devpost.com/<username>` | 설정의 username |
 | Country of Residence | `South Korea (Republic of Korea)` | 목록에 있음 |
 | New or current Twilio customer | `New Twilio customer` | |
-| Is your Twilio account a Trial Account? | `Yes` (가입 직후 신청할 때) | 업그레이드 후 신청하면 `No`. **이 답이 크레딧 지급 방식(메일 코드 vs 계정 입금)을 가른다** |
+| Is your Twilio account a Trial Account? | `Yes` (가입 직후 신청) | 업그레이드 후 신청하면 `No`. **이 답이 지급 방식(메일 코드 vs 계정 입금)을 가른다** |
 | Your Twilio Account SID | `AC…` 34자 | Console 대시보드 Account Info. **Auth Token은 절대 붙여넣지 않는다** |
 | Which hackathon track | `Track 1 (The Voice AI Agent)` | |
 | What are you building (2~3문장) | 아래 영문 3문장 | |
 | Twilio Terms of Service | 체크 | |
 | Identity verification 동의 | 체크 | 신분증·얼굴 사진 촬영 동의 |
-| Currency | `USD (United States, default/global)` | Console 잔액 옆 통화와 같아야 함. 틀리면 코드가 안 먹는다 |
+| Currency | Console 잔액 옆 통화와 같게 (기본 `USD`) | 틀리면 코드가 안 먹는다 |
 
 **"What are you building"에 넣을 문장**
 
 > Spotline is a parking hotline that answers a real phone call, finds a space that fits the caller's car, holds it for ten minutes and reads out the barrier code — in English or Korean. The language model only rephrases; every number the caller hears is checked against the live lot data before it is spoken. It is built for drivers around Suwon Station in Korea, where signs are optimistic and narrow lots turn away tall cars.
 
-**이름 표기 주의**: Devpost는 First name `김민혁`, Last name `Kim`으로 되어 있다. 신분증이 주민등록증이면 그대로 맞지만, **여권으로 인증하면 `Minhyeok Kim`이 더 안전**하다. 인증은 신분증 사진과 얼굴을 대조하므로 이름이 어긋나면 반려될 수 있다.
+**이름 표기 주의**: 인증은 신분증 사진과 얼굴을 대조하므로, 여권으로 인증하면 Devpost 이름도 로마자(`Minhyeok Kim`)로 맞추는 편이 안전하다. 주민등록증이면 한글 표기 그대로 둔다.
 
 ### 1-3. 업그레이드 + 코드 등록
 

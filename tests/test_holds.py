@@ -68,7 +68,7 @@ def test_caller_key_is_hashed_and_stable():
     store = SqliteStore(":memory:", pepper="test-pepper")
     first = store.caller_key("+15550100222")
     assert first == store.caller_key("+15550100222")
-    assert "821055981336" not in first
+    assert "5550100222" not in first
     assert len(first) == 32
     assert store.caller_key("") == "anonymous"
 

@@ -26,7 +26,7 @@ Deepgram multilingual STT (via Twilio) · Fly.io · pytest
 
 ## Links
 
-* Code repository: `[https://github.com/<handle>/spotline]` (MIT, at the top of the repo)
+* Code repository: `[https://github.com/min1336/spotline]` (MIT, at the top of the repo)
 * Video (public, under 3 minutes): `[https://youtu.be/<id>]`
 * Phone number for judging: `[+1 ...]`
 * Outbound trigger (optional): `POST https://<host>/trigger {"to":"+1..."}` with the
