@@ -25,9 +25,10 @@ Twilio Voice AI 해커톤 · Track 1 · 마감 **2027-01-25 17:00 PST = 1/26(화
 
 ### 1-1. 계정
 
-1. https://www.twilio.com/try-twilio → 카드 없이 가입.
+1. https://www.twilio.com/try-twilio → **가입 단계는 카드 없이** 가능(이메일 인증 → 휴대폰 인증 → 프로젝트 정보).
 2. 트라이얼 조건: **30일**, 무료 음성 **75분**, 카드 불필요.
-3. **중요:** 트라이얼 계정은 **Conversation Relay와 Agent Connect를 쓸 수 없습니다.** 이 프로젝트는 Conversation Relay 기반이므로 업그레이드가 필수입니다. (근거: 대회 공식 규칙 §4 — "Some Twilio features, including Conversation Relay, are not available on trial accounts.")
+3. **중요:** 트라이얼 계정은 **Conversation Relay와 Agent Connect를 쓸 수 없습니다.** 이 프로젝트는 Conversation Relay 기반이므로 **업그레이드가 필수**입니다. (근거: 대회 공식 규칙 §4 — "Some Twilio features, including Conversation Relay, are not available on trial accounts.")
+4. **업그레이드에는 결제수단(카드 또는 PayPal)과, 일부 계정은 정부 발급 신분증 업로드까지 요구됩니다.** 즉 "카드 없이 끝까지"는 어려울 수 있습니다. 프로모 코드를 업그레이드 단계에서 초기 잔액으로 넣는 흐름이지만, 결제수단 단계가 마지막에 있습니다(§1-3).
 
 ### 1-2. 프로모 코드 ($25, 1인 1개)
 
@@ -65,11 +66,15 @@ Twilio Voice AI 해커톤 · Track 1 · 마감 **2027-01-25 17:00 PST = 1/26(화
 
 ### 1-3. 업그레이드 + 코드 등록
 
-1. Console → **Billing** → Overview.
-2. 잔액 카드에서 **Add more funds** (invoiced 계정이면 Make payment).
-3. **Redeem promo code** 탭 → 코드 입력 → 제출.
-4. 업그레이드 시 무료 사용량이 추가로 붙습니다(음성 분 포함).
-5. **주의:** 코드 금액을 넘는 사용료는 본인 카드로 청구됩니다. §7 비용표를 보고 심사 기간 사용량을 관리하세요.
+대회 규칙 문구는 *"To redeem a promo code, Entrants apply it when they upgrade their trial account"* 입니다. Twilio 도움말의 업그레이드 절차는 다음과 같습니다(2026-12-15 확인).
+
+1. Console 좌상단 **Upgrade** → **법적 이름·전화번호** 입력 → (일부 계정은) **정부 발급 신분증 업로드**
+2. 신원 유형(개인/사업자)과 주소 입력 → 세금 번호(개인이면 "없음" 선택)
+3. **Fund your account** 단계에서 **Promo Code**를 선택하고 코드 입력 (이 단계에서 코드가 초기 잔액이 됩니다)
+4. **Payment Method** 단계 — 카드 또는 PayPal. **Auto Recharge를 켜면 결제수단이 반드시 필요**하고, 끄면 잔액이 0이 되어도 자동 청구되지 않습니다. 결제수단 없이 업그레이드가 끝나는지는 **계정에서 직접 확인해야 합니다**(Twilio 문서가 이 부분을 명확히 말하지 않음).
+5. 이미 업그레이드된 계정이라면 **Billing → Overview → Add more funds → Redeem promo code** 탭에서 코드를 잔액에 직접 넣을 수 있습니다(이 경로는 결제수단이 필요 없습니다).
+
+**경고:** 코드 금액을 넘는 사용료는 등록된 결제수단으로 청구됩니다. §7 비용표를 보고 심사 기간 사용량을 관리하세요. 결제수단을 등록하지 않으면 잔액이 0이 될 때 통화가 끊깁니다 — 심사 기간에는 그것도 0점 사유입니다.
 
 ---
 
