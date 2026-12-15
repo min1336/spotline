@@ -63,6 +63,8 @@ AGENT   Hwaseo Station West에 지금 십일 자리 있습니다. 걸어서 삼�
 
 ## How it is built
 
+![Architecture: the model writes the words, the code owns the numbers](docs/architecture.png)
+
 ```
                 PSTN                                     your process
   ┌──────────┐   INVITE   ┌──────────────┐  TwiML   ┌──────────────────────────────────┐
@@ -184,6 +186,7 @@ tests/            206 tests, including an end-to-end pre-flight
 tools/preflight.py  start a server, make three calls, prove it
 tools/llmcheck.py   is the model reachable, and if not, exactly why
 calls/            sample conversations for the simulator
+docs/             architecture diagram (generated)
 submission/       Devpost text, demo script, judge testing guide
 DECISION.ko.md    why this track, why this idea (Korean)
 RUNBOOK.ko.md     Korean, click-by-click
