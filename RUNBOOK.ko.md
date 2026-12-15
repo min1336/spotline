@@ -145,6 +145,12 @@ fly ssh console -C "python -m tools.llmcheck"
    - Addendum 미동의 → 64101/64110 계열 에러
    - `PUBLIC_BASE_URL` 불일치 → 서명 mismatch
    - `OPERATOR_NUMBER` 미설정 → 양도 대신 안내 문구(정상 동작, 설정하면 전화 연결)
+   - **어느 음성에서도 소리가 안 나면** TTS 제공자 문제입니다. 영어는 기본이 ElevenLabs인데 계정에서 막혀 있으면 통화가 조용히 실패합니다. 코드 수정 없이 시크릿만 바꿔 대체합니다:
+     ```bash
+     flyctl secrets set -a spotline TTS_PROVIDER_EN=Amazon VOICE_EN=Joanna-Neural
+     ```
+     한국어는 처음부터 Amazon(`Seoyeon-Neural`)이라 영향이 없습니다.
+   - 한국어가 영어로 답하면 `prompt.lang`이 `"ko"`(multi 모드의 주 태그)인지 확인합니다. 2026-12-15 이후 코드는 이 값을 정상 처리합니다(`core/nlu.normalise_lang`).
 
 ---
 
@@ -153,6 +159,10 @@ fly ssh console -C "python -m tools.llmcheck"
 `OPERATOR_NUMBER` 는 **게이트 고장 시 연결될 실제 사람 번호**입니다.
 
 - 본인 휴대폰으로 넣어두면 데모에서 "관리인" 역할을 직접 할 수 있습니다(영상 촬영에 유리).
+  다만 **심사 기간(2/4~16)에는 심사위원이 차단기 시나리오를 시험하면 그 폰이 울립니다**(시차 무관).
+  그래서 상시 운영에는 두 번째 Twilio 번호(월 $1.15, 프로모 크레딧으로 결제)를 사서 그 번호의
+  음성 응답을 TwiML Bin(`"Hwaseo lot office — barrier trouble, go ahead"`)으로 두는 쪽을 권합니다.
+  영상 촬영 때만 본인 폰으로 바꿔 진짜 사람 목소리를 담는 식이 가장 좋습니다.
 - 비워두면 양도 대신 "관리인 연결이 지금 어렵습니다" 문구로 안전하게 떨어집니다.
 - 실제 주차장 사업 번호를 공개 repo에 넣지 마세요. **시크릿으로만** 넣습니다.
 
