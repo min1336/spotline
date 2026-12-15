@@ -83,6 +83,25 @@ def detect_lang(text: str) -> str | None:
     return None
 
 
+def normalise_lang(tag: str | None) -> str | None:
+    """Map a language tag from Conversation Relay to one of our two languages.
+
+    With automatic language detection (``transcriptionLanguage="multi"``, which is
+    what this agent runs with so a Korean caller needs no menu), Twilio reports only
+    the primary tag: ``"ko"``, not ``"ko-KR"``. An exact comparison would therefore
+    drop the caller's language on every multi-language call, so compare the primary
+    subtag instead and keep the region we speak.
+    """
+    if not tag:
+        return None
+    primary = str(tag).strip().lower().replace("_", "-").split("-")[0]
+    if primary == "ko":
+        return "ko-KR"
+    if primary == "en":
+        return "en-US"
+    return None
+
+
 # ---------------------------------------------------------------- numbers
 def _en_number(words: list[str]) -> int | float | None:
     total: float = 0.0

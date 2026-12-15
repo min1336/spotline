@@ -2,8 +2,9 @@
 
 import pytest
 
-from spotline.core.nlu import (detect_lang, parse, parse_code, parse_duration_minutes,
-                               parse_height, parse_ordinal, parse_yes_no)
+from spotline.core.nlu import (detect_lang, normalise_lang, parse, parse_code,
+                               parse_duration_minutes, parse_height, parse_ordinal,
+                               parse_yes_no)
 
 
 @pytest.mark.parametrize("text,minutes", [
@@ -98,3 +99,18 @@ def test_place_words_are_found_by_the_feed():
     assert feed.match_area("화서역") == "hwaseo"
     assert feed.match_area("수원역 근처") == "suwon stn"
     assert feed.match_area("nowhere in particular") is None
+
+
+@pytest.mark.parametrize("tag,expected", [
+    ("ko", "ko-KR"),          # what Twilio sends in multi-language mode
+    ("ko-KR", "ko-KR"),
+    ("KO", "ko-KR"),
+    ("ko_KR", "ko-KR"),
+    ("en", "en-US"),
+    ("en-GB", "en-US"),
+    ("fr-FR", None),
+    ("", None),
+    (None, None),
+])
+def test_normalise_lang_keeps_two_languages_and_drops_the_rest(tag, expected):
+    assert normalise_lang(tag) == expected

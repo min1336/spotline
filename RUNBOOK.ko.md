@@ -163,7 +163,7 @@ fly ssh console -C "python -m tools.llmcheck"
 ```bash
 # 1) 코드가 그대로 도는지 (Twilio 없이, 10초)
 python -m tools.preflight        # RESULT: PASS 여야 함
-python -m pytest -q              # 206 passed
+python -m pytest -q              # 217 passed
 
 # 2) 배포가 살아있는지
 curl -s https://spotline.fly.dev/healthz | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['ok'], d['twiml_lint'], d['brain'])"

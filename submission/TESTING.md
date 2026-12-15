@@ -59,7 +59,7 @@ menu; it detects Korean from your speech and replies in Korean with a Korean voi
 ```bash
 pip install -r requirements.txt
 python -m tools.preflight      # real server, real WebSocket, three scripted calls, prints PASS
-python -m pytest -q            # 206 tests, ~5 seconds
+python -m pytest -q            # 217 tests, ~5 seconds
 python -m spotline.sim --script calls/gate-jam.txt     # type or script your own call
 ```
 

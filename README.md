@@ -88,7 +88,7 @@ AGENT   Hwaseo Station West에 지금 십일 자리 있습니다. 걸어서 삼�
   TTS, turn detection, echo filtering, barge-in, reconnects. No audio code in this repo.
 * **This repo handles the work**: what to say, which space, whether it is true.
 * **The kernel is deterministic** (`spotline/core/`): no web framework, no SDK, no network.
-  It can be replayed, unit-tested and argued with. 206 tests run in five seconds.
+  It can be replayed, unit-tested and argued with. 217 tests run in five seconds.
 
 Two design decisions that are not defaults, and why:
 
@@ -113,7 +113,7 @@ cp .env.example .env          # optional: LLM_PROVIDER=none runs on templates al
 
 # 1. the whole chain, end to end, with no Twilio account:
 python -m tools.preflight     # starts a real server, fetches the TwiML, makes three calls
-python -m pytest -q           # 206 tests
+python -m pytest -q           # 217 tests
 
 # 2. talk to it yourself, in a terminal:
 uvicorn spotline.main:app --port 8000 &
@@ -149,7 +149,7 @@ socket, with the model disabled (template path). Run it yourself.
 
 | Claim | Where it comes from |
 |---|---|
-| 206 tests, ~5 s | `pytest -q` |
+| 217 tests, ~5 s | `pytest -q` |
 | Every outbound message validates against Twilio's schema (`64101`/`64107` cannot happen) | `spotline/relay.py` + `tests/test_relay.py` + preflight |
 | TwiML lints clean for every response this server can emit, including failure paths | `spotline/twiml.py` + `tests/test_twiml.py` |
 | A spoken hold code always exists in the store | `tools/preflight.py` (compares the transcript with `store.active_holds()`) |
@@ -182,7 +182,7 @@ spotline/
     nlu.py        deterministic understanding (English + Korean)
     speak.py      numbers as words, codes as digits, times as speech
     holds.py      unique codes, expiry, capacity
-tests/            206 tests, including an end-to-end pre-flight
+tests/            217 tests, including an end-to-end pre-flight
 tools/preflight.py  start a server, make three calls, prove it
 tools/llmcheck.py   is the model reachable, and if not, exactly why
 calls/            sample conversations for the simulator

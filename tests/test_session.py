@@ -201,6 +201,34 @@ async def test_korean_caller_is_answered_in_korean():
     assert all(m.get("lang") == "ko-KR" for m in capture.messages if m["type"] == "text")
 
 
+async def test_multi_language_mode_primary_tag_is_understood():
+    """With transcriptionLanguage="multi" Twilio sends lang="ko", not "ko-KR".
+
+    The greeting is built in English, so this is the first place a Korean caller
+    can be met in Korean; dropping the tag here would answer a Korean driver in
+    English for the whole call.
+    """
+    session, capture, metrics = make_session()
+    await setup(session)
+    # "2" carries no script of its own: only Twilio's tag says which language
+    # the caller is speaking, so this reaches the agent through normalise_lang
+    # and nowhere else.
+    await session.feed({"type": "prompt", "voicePrompt": "2",
+                        "lang": "ko", "last": True})
+    await asyncio.sleep(0.05)
+    assert session.state.lang == "ko-KR"
+    assert all(m.get("lang") == "ko-KR" for m in capture.messages if m["type"] == "text")
+
+
+async def test_english_primary_tag_keeps_english():
+    session, capture, metrics = make_session()
+    await setup(session)
+    await session.feed({"type": "prompt", "voicePrompt": "yes please",
+                        "lang": "en", "last": True})
+    await asyncio.sleep(0.05)
+    assert session.state.lang == "en-US"
+
+
 async def test_a_call_that_runs_too_long_ends_politely():
     clock = {"now": NOW}
     settings = Settings(public_base_url="http://test", max_call_s=60,

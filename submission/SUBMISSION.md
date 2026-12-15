@@ -86,7 +86,7 @@ rule: **the model writes the words, the code owns the numbers.**
   with SQLite-backed session state, and `relay.validate()` on every outbound message so an
   invalid field can never end a call with 64101.
 
-Testing followed the same split. 206 tests, including an end-to-end pre-flight that starts a
+Testing followed the same split. 217 tests, including an end-to-end pre-flight that starts a
 real server, fetches the real TwiML, and drives three phone calls over a real WebSocket speaking
 the exact Conversation Relay protocol — no Twilio account needed, so the whole chain is checked
 on every commit.

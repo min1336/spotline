@@ -25,7 +25,7 @@ from .brain import Brain, merge_parsed
 from .config import Settings
 from .core import guard, speak
 from .core.models import CallState
-from .core.nlu import Parsed, parse
+from .core.nlu import Parsed, normalise_lang, parse
 from .core.policy import Action, Policy
 from .metrics import Metrics
 from .relay import RelayWriter
@@ -103,8 +103,8 @@ class CallSession:
         self.state.session_id = message.get("sessionId") or self.state.session_id
         self.state.call_sid = message.get("callSid") or self.state.call_sid
         custom = message.get("customParameters") or {}
-        if custom.get("lang") in ("en-US", "ko-KR"):
-            self.state.lang = custom["lang"]
+        if normalise_lang(custom.get("lang")):
+            self.state.lang = normalise_lang(custom.get("lang"))
         if message.get("connectionType") == "reconnect":
             self.deps.metrics.record("reconnect", attempt=message.get("reconnectAttempt"))
             return
@@ -116,8 +116,8 @@ class CallSession:
         if message.get("last") is False:
             return  # partial transcript: never act on half a sentence
         text = message.get("voicePrompt") or ""
-        lang = message.get("lang")
-        if lang in ("en-US", "ko-KR"):
+        lang = normalise_lang(message.get("lang"))
+        if lang:
             self.state.lang = lang
         self._cancel_silence()
         self.generation += 1

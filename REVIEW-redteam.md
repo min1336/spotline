@@ -297,3 +297,47 @@ licence contagion.
 4. **Hosting sleeps / balance runs out.** Weekly checks, §8.
 5. **A judge who calls during a deploy.** Rolling strategy; a call in flight is dropped when the
    machine is replaced. Do not deploy between 4 and 16 February.
+
+---
+
+## 7. Second pass, 2026-12-15 — judged against Twilio's current reference pages
+
+The first review checked our own behaviour. This pass checked ours against what Twilio's
+documentation says today, attribute by attribute, and against what a submission needs at the
+moment it is submitted rather than at the moment the code was written.
+
+### A-7 · Multi-language mode sends `"ko"`, and the session only accepted `"ko-KR"` ✅ fixed
+`transcriptionLanguage="multi"` is what makes a Korean caller work without a language menu, and
+Twilio's changelog is explicit about what that mode reports: *"When using `multi`, `lang` will
+only include the primary language tag in the BCP-47, for example `lang="en"` not `lang="en-US"`."*
+
+`CallSession._on_prompt` set the call's language only when `lang` was exactly `"en-US"` or
+`"ko-KR"`, so in the configuration this project actually deploys, **Twilio's language signal was
+dropped on every turn**. English calls were unaffected (the default is English, and English text
+detects as English), which is why no test caught it. A Korean caller was carried by the Hangul
+detector in the deterministic parser — until an utterance with no script of its own ("2", a
+keypad digit, a proper noun the STT returns in Latin) arrived, and the agent answered in English.
+
+* Fix: `core/nlu.normalise_lang()` compares the primary subtag and keeps our two voices; used for
+  both `setup.customParameters.lang` and each `prompt.lang`.
+* Proof: `tests/test_session.py::test_multi_language_mode_primary_tag_is_understood` (a prompt of
+  `"2"` with `lang="ko"` — text that carries no language, so only this path can pass it) and the
+  parametrised `tests/test_nlu.py::test_normalise_lang_keeps_two_languages_and_drops_the_rest`.
+* Also checked against the reference pages, no change needed: `voice="UgBBYS2sOqTuMpoF3BR0-v4"`
+  (the documented `VOICE_ID-MODEL` form for ElevenLabs v4), `speechTimeout` 1200 inside the
+  600–5000 range, `turnMinSilence` untouched at its 300 default so `speechTimeout ≥ 300 + 300`,
+  `ttsProvider` per `<Language>` (Amazon for Korean is allowed — the ElevenLabs requirement only
+  binds when TTS itself is set to `multi`, which this project never does), `Deepgram` for STT as
+  `multi` requires, `interruptible`, `dtmfDetection`, `echoPromptFiltering` and
+  `applicationReconnect` all emitted explicitly rather than relying on defaults.
+
+### B-8 · The repository had no picture ✅ fixed
+The optional architecture write-up is judged, and the first thing a reviewer sees was a 15-line
+ASCII diagram. `docs/architecture.png` is now generated (not hand-drawn) and sits under *How it
+is built*; it shows the four things that differ from a starter kit: Twilio owns the audio, the
+kernel owns the facts, the model is optional and bounded, the handoff carries the code.
+`submission/thumbnail-1500x1000.png` is the Devpost card image, same promise in one line.
+
+### C-3 · `206` in seven places, `217` in reality ✅ fixed
+Test counts are a claim like any other. Every document now says 217, which is what
+`pytest -q` prints.
